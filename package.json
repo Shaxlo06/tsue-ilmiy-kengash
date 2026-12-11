@@ -14,7 +14,8 @@
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build",
     "bootstrap:superadmin": "node --env-file=.env.local scripts/bootstrap-superadmin.mjs",
-    "demo:reset": "node -e \"require('fs').rmSync('.demo-data',{recursive:true,force:true});console.log('Demo baza o‘chirildi. Keyingi ochilishda qayta yaratiladi.')\""
+    "demo:reset": "node -e \"require('fs').rmSync('.demo-data',{recursive:true,force:true});console.log('Demo baza o‘chirildi. Keyingi ochilishda qayta yaratiladi.')\"",
+    "db:migrate": "node --env-file=.env.local scripts/db-migrate.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -42,6 +43,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "pg": "^8.23.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2"
