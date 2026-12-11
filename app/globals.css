@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* TSUE Ilmiy Kengash — dizayn tokenlari (master prompt §3) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary: #b9e9a9;
+  --secondary: #ddf4d3;
+  --accent: #329d50;
+  --dark-green: #174d30;
+  --hover: #a3d99b;
+  --background: #f6faf5;
+  --card: #ffffff;
+  --border: #dce8d9;
+  --text: #172d20;
+  --muted: #64756a;
+  --success: #249b52;
+  --warning: #e5a33b;
+  --error: #dc4545;
+  --info: #4385d8;
+  --surface-2: #eef6eb;
+  --ring: #329d50;
+}
+
+.dark {
+  --primary: #2f5f3c;
+  --secondary: #1d3526;
+  --accent: #5cc47a;
+  --dark-green: #b9e9a9;
+  --hover: #2a4a34;
+  --background: #0f1a13;
+  --card: #15241a;
+  --border: #284033;
+  --text: #e4f1e0;
+  --muted: #95a99b;
+  --surface-2: #1a2d21;
+  --ring: #5cc47a;
 }
 
 @theme inline {
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-brand: var(--dark-green);
+  --color-hover: var(--hover);
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-info: var(--info);
+  --color-surface-2: var(--surface-2);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 14px;
+  --shadow-soft: 0 1px 2px rgb(23 45 32 / 0.04), 0 4px 16px rgb(23 45 32 / 0.06);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  font-feature-settings: "cv11", "ss01";
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.geo-pattern {
+  background-image: url("/brand/geo-pattern.svg");
+  background-size: cover;
+  background-position: center;
+}
+
+.dark .geo-pattern { filter: brightness(0.45) saturate(0.8); }
+
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

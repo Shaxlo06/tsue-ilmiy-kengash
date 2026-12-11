@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TSUE Ilmiy Kengash
 
-## Getting Started
+Toshkent davlat iqtisodiyot universiteti huzuridagi ilmiy darajalar beruvchi ilmiy kengashlar
+faoliyatini raqamli boshqarish va real vaqt rejimida monitoring qilish platformasi.
 
-First, run the development server:
+## Tez boshlash (lokal demo)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev            # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Supabase sozlanmagan bo‘lsa, ilova **lokal DEMO rejimda** ishlaydi:
+- ma’lumotlar `.demo-data/db.json` da (gitignore), barcha yozuvlar `DEMO` belgili;
+- demo hisoblar va tasodifiy parollar: `.demo-data/credentials.txt` (login sahifasi ochilganda yaratiladi);
+- demo rejim `NODE_ENV=production` va Vercel production’da **bloklangan**.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Demo bazani qayta yaratish: `npm run demo:reset`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Production (Supabase)
 
-## Learn More
+1. `.env.example` → `.env.local`, Supabase qiymatlarini kiriting (`APP_MODE=supabase`).
+2. `supabase/migrations/*.sql` ni tartib bilan, so‘ng `supabase/seed/0001_initial_config.sql` ni bajaring.
+3. Birinchi Super Admin: `npm run bootstrap:superadmin -- --username superadmin --name "F.I.Sh."`
+4. Batafsil: [DEPLOYMENT.md](DEPLOYMENT.md).
 
-To learn more about Next.js, take a look at the following resources:
+## Tekshiruvlar
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Buyruq | Nima qiladi |
+|---|---|
+| `npm run lint` | ESLint |
+| `npm run typecheck` | Next route tiplari + `tsc` |
+| `npm run test` | Unit + DB (RLS) testlari — migratsiyalar PGlite’da haqiqatan bajariladi |
+| `npm run test:e2e` | Playwright E2E (demo rejim, port 3100) |
+| `npm run check` | lint + typecheck + test + build |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Hujjatlar
+[PROJECT_PLAN](PROJECT_PLAN.md) · [ARCHITECTURE](ARCHITECTURE.md) · [DATABASE_SCHEMA](DATABASE_SCHEMA.md) ·
+[PERMISSIONS_MATRIX](PERMISSIONS_MATRIX.md) · [WORKFLOW_SPECIFICATION](WORKFLOW_SPECIFICATION.md) ·
+[SECURITY](SECURITY.md) · [DEPLOYMENT](DEPLOYMENT.md) · [IMPLEMENTATION_STATUS](IMPLEMENTATION_STATUS.md)
